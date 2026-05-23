@@ -1,0 +1,12 @@
+{
+  "name": "digital-clinic-cube",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "cubejs-server"
+  },
+  "dependencies": {
+    "@cubejs-backend/server": "^0.35.81",
+    "@cubejs-backend/clickhouse-driver": "^0.35.81"
+  }
+}

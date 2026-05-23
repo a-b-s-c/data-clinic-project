@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.DS_Store
+*.log
+.tmp/
+*.tfstate
+*.tfstate.*
+.terraform/
+.great_expectations/
+.feast/
+node_modules/
+analytics/cube/.cubestore/
+feature_store/feast_repo/data/*.parquet
+~$*.pptx

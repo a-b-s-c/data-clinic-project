@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: airflow-web
+  namespace: udp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: airflow-web
+  template:
+    metadata:
+      labels:
+        app: airflow-web
+    spec:
+      containers:
+        - name: airflow
+          image: apache/airflow:2.9.3
+          ports:
+            - containerPort: 8080
+          env:
+            - name: AIRFLOW__CORE__LOAD_EXAMPLES
+              value: "False"
+            - name: AIRFLOW__CORE__EXECUTOR
+              value: LocalExecutor
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: airflow-web
+  namespace: udp
+spec:
+  type: ClusterIP
+  selector:
+    app: airflow-web
+  ports:
+    - port: 8080
+      targetPort: 8080

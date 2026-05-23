@@ -1,0 +1,5 @@
+event_id,event_type,patient_id,department_id,building_id,room_id,event_ts
+ce_1,clinic_entry,pt_10001,cardiology,A,R-101,2026-05-20T09:05:00+00:00
+ce_2,room_checkin,pt_10001,cardiology,A,R-101,2026-05-20T09:10:00+00:00
+ce_3,clinic_entry,pt_10002,neurology,B,R-220,2026-05-20T09:15:00+00:00
+ce_4,clinic_exit,pt_10001,cardiology,A,R-101,2026-05-20T11:05:00+00:00

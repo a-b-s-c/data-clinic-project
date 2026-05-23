@@ -1,0 +1,17 @@
+{
+  "expectation_suite_name": "patient_engagement_suite",
+  "expectations": [
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": {"column": "event_id"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_unique",
+      "kwargs": {"column": "event_id"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": {"column": "score", "min_value": 0, "max_value": 100}
+    }
+  ]
+}

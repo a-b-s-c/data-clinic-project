@@ -1,0 +1,28 @@
+version: v1
+product: diagnostic_assessment
+owner: data-platform@digital-clinic.local
+sla:
+  freshness_minutes: 15
+  availability_monthly: 99.5
+quality_rules:
+  - name: record_id_not_null
+    expectation: expect_column_values_to_not_be_null
+    column: record_id
+  - name: record_id_unique
+    expectation: expect_column_values_to_be_unique
+    column: record_id
+  - name: final_score_range
+    expectation: expect_column_values_to_be_between
+    column: final_score
+    min: 0
+    max: 100
+interfaces:
+  input:
+    - patient_events (Kafka)
+    - diagnostic_assessment.csv (batch)
+  output:
+    - s3://<bucket>/bronze/diagnostic_assessment/
+    - lakehouse.gold.avg_score_by_service
+consumers:
+  - cubejs_dashboard
+  - patient_risk_model

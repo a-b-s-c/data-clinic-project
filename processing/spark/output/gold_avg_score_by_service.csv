@@ -1,0 +1,5 @@
+service_id,department_id,avg_score
+teleconsultation,cardiology,89.0
+chronic_followup,cardiology,82.0
+mri_screening,cardiology,95.0
+lab_panel,neurology,78.0

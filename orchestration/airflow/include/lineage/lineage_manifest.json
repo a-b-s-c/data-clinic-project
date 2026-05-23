@@ -1,0 +1,20 @@
+{
+  "run_ts": "2026-05-23T09:32:27.538807+00:00",
+  "lineage": [
+    {
+      "source": "simulated_patient_api",
+      "target": "s3://digital-clinic-data-lake-local/bronze/patient_engagement/event_date=2026-05-23/patient_events.parquet",
+      "layer": "bronze"
+    },
+    {
+      "source": "diagnostic_assessment.csv",
+      "target": "s3://digital-clinic-data-lake-local/bronze/diagnostic_assessment/event_date=2026-05-23/diagnostic_assessment.parquet",
+      "layer": "bronze"
+    },
+    {
+      "source": "imaging_workflow.csv",
+      "target": "s3://digital-clinic-data-lake-local/bronze/imaging_workflow/event_date=2026-05-23/imaging_events.parquet",
+      "layer": "bronze"
+    }
+  ]
+}

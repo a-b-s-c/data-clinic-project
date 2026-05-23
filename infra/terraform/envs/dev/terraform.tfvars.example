@@ -1,0 +1,8 @@
+cloud_id        = "<yc_cloud_id>"
+folder_id       = "<yc_folder_id>"
+yc_token        = "<yc_iam_token>"
+zone            = "ru-central1-a"
+data_lake_bucket = "digital-clinic-data-lake-local"
+s3_access_key   = "<service_account_static_access_key>"
+s3_secret_key   = "<service_account_static_secret_key>"
+vm_image_id     = "fd80qm01ah03dkqb14lc"

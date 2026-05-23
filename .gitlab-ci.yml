@@ -1,0 +1,53 @@
+stages:
+  - validate
+  - test
+  - quality
+  - build
+  - deploy_sim
+
+variables:
+  DOCKER_TLS_CERTDIR: ""
+
+validate_sources:
+  stage: validate
+  image: python:3.11
+  script:
+    - python -m compileall orchestration quality processing feature_store analytics tests
+
+test_unit_integration:
+  stage: test
+  image: python:3.11
+  before_script:
+    - pip install -r requirements.txt
+  script:
+    - pytest -q tests/unit tests/integration
+
+quality_ge_smoke:
+  stage: quality
+  image: python:3.11
+  before_script:
+    - pip install -r requirements.txt
+  script:
+    - python docs/scripts/run_ge_smoke.py
+
+build_airflow_image:
+  stage: build
+  image: docker:27.3.1
+  services:
+    - docker:27.3.1-dind
+  script:
+    - docker build -t udp-airflow:$CI_COMMIT_SHORT_SHA -f orchestration/airflow/Dockerfile .
+
+build_cube_image:
+  stage: build
+  image: docker:27.3.1
+  services:
+    - docker:27.3.1-dind
+  script:
+    - docker build -t udp-cube:$CI_COMMIT_SHORT_SHA -f analytics/cube/Dockerfile .
+
+deploy_sim:
+  stage: deploy_sim
+  image: alpine:3.20
+  script:
+    - for f in deploy/k8s/*.yaml; do test -s "$f"; grep -q '^apiVersion:' "$f"; grep -q '^kind:' "$f"; grep -q '^metadata:' "$f"; done

@@ -1,0 +1,6 @@
+record_id,patient_id,service_id,department_id,treatment_cycle,final_score
+1,pt_10001,teleconsultation,cardiology,2025-fall,87
+2,pt_10002,teleconsultation,cardiology,2025-fall,91
+3,pt_10003,lab_panel,neurology,2025-fall,78
+4,pt_10004,mri_screening,cardiology,2025-fall,95
+5,pt_10005,chronic_followup,cardiology,2025-fall,82

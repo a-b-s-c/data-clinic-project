@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digital-clinic.platform/schemas/patient_events.schema.json",
+  "title": "Patient Engagement Events",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "patient_id",
+    "service_id",
+    "score",
+    "submission_ts"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 8 },
+    "event_type": {
+      "type": "string",
+      "enum": ["appointment_booked", "teleconsultation_completed", "portal_login"]
+    },
+    "patient_id": { "type": "string", "pattern": "^pt_[0-9]{5}$" },
+    "service_id": { "type": "string" },
+    "department_id": { "type": "string" },
+    "score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "submission_ts": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

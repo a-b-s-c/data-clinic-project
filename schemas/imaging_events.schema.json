@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digital-clinic.platform/schemas/imaging_events.schema.json",
+  "title": "Imaging Workflow Events",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "patient_id",
+    "department_id",
+    "building_id",
+    "event_ts"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 8 },
+    "event_type": {
+      "type": "string",
+      "enum": ["clinic_entry", "clinic_exit", "room_checkin"]
+    },
+    "patient_id": { "type": "string", "pattern": "^pt_[0-9]{5}$" },
+    "department_id": { "type": "string" },
+    "building_id": { "type": "string" },
+    "room_id": { "type": ["string", "null"] },
+    "event_ts": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

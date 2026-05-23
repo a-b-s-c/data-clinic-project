@@ -1,0 +1,13 @@
+{
+  "expectation_suite_name": "imaging_workflow_suite",
+  "expectations": [
+    {
+      "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": {"column": "event_id"}
+    },
+    {
+      "expectation_type": "expect_column_values_to_be_unique",
+      "kwargs": {"column": "event_id"}
+    }
+  ]
+}

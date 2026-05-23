@@ -1,0 +1,7 @@
+openlineage:
+  namespace: digital-clinic-data-platform
+  transport:
+    type: http
+    url: http://openmetadata:5000
+  metadata:
+    environment: dev
